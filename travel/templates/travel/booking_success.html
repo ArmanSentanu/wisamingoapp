@@ -1,0 +1,54 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+{% block title %}Booking Berhasil - Wisamigo{% endblock %}
+{% block content %}
+<div class="success-page">
+  <header class="home-nav success-nav">
+    <a class="brand" href="{% url 'travel:home' %}">
+      <span class="brand-icon"><img src="{% static 'travel/img/logo.svg' %}" alt="Wisamigo logo"></span>
+      <span>wisamigo</span>
+    </a>
+    <nav>
+      <a href="{% url 'travel:home' %}">Dashboard</a>
+      <a href="{% url 'travel:search' %}?q={{ room.destination|urlencode }}">Search</a>
+      <a href="{% url 'travel:account' %}">Account</a>
+    </nav>
+  </header>
+
+  <main class="success-layout">
+    <section class="success-main-card">
+      <div class="success-icon">✓</div>
+      <p class="success-title">Booking Berhasil!</p>
+      <h1>Konfirmasi Anda Telah Terkirim</h1>
+      <p class="success-subtitle">Simpan kode booking berikut untuk proses check-in.</p>
+
+      <article class="success-room-card">
+        <img src="{% static room.image %}" alt="{{ room.name }}">
+        <div>
+          <span>{{ room.badge }}</span>
+          <h2>{{ room.name }}</h2>
+          <p>📍 {{ room.location }}</p>
+          <strong>{{ room.price }}</strong>
+        </div>
+      </article>
+
+      <div class="success-detail-grid">
+        <div><span>Check In</span><strong>{{ checkin_text }}</strong></div>
+        <div><span>Check Out</span><strong>{{ checkout_text }}</strong></div>
+        <div><span>Rooms</span><strong>{{ rooms_count }}</strong></div>
+        <div><span>Adult</span><strong>{{ adults }}</strong></div>
+        <div><span>Children</span><strong>{{ children }}</strong></div>
+        <div><span>Total</span><strong>{{ total }}</strong></div>
+      </div>
+    </section>
+
+    <aside class="success-ticket">
+      <p class="eyebrow">Booking Code</p>
+      <h2>{{ booking_code }}</h2>
+      <p>Nomor pesanan kamu sudah dibuat. Halaman ini dibuat sesuai alur booking dari foto: room detail → calendar → room set → booking berhasil.</p>
+      <a class="btn btn-primary" href="{% url 'travel:home' %}">Back to Dashboard</a>
+      <a class="ticket-link" href="{% url 'travel:search' %}?q={{ room.destination|urlencode }}">Booking hotel lain</a>
+    </aside>
+  </main>
+</div>
+{% endblock %}
