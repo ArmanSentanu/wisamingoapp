@@ -9,12 +9,22 @@ from django.urls import reverse
 from django.conf import settings
 from google import genai
 from django.http import JsonResponse
+from django.conf import settings
 
-client = genai.Client(
-    api_key=getattr(settings, "GEMINI_API_KEY", None)
-)
+def get_gemini_client():
+    api_key = getattr(settings, "GEMINI_API_KEY", None)
+    if not api_key:
+        return None
+    return genai.Client(api_key=api_key)
 
 def ai_chat(request):
+    client = get_gemini_client()
+
+    if client is None:
+        return JsonResponse({
+            "reply": "GEMINI_API_KEY belum dikonfigurasi."
+        }, status=500)
+
     pesan = request.GET.get("message", "")
 
     response = client.models.generate_content(
